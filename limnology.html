@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIH2010 Limnology — Sg. Sungkai Field Report</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest:    #1E3326;
+      --forest-mid:#2D5040;
+      --green:     #4A8C6F;
+      --green-lt:  #7BBD9E;
+      --sage:      #A8C4A2;
+      --cream:     #F5F2EC;
+      --white:     #FFFFFF;
+      --ink:       #1A2520;
+      --ink-mid:   #4A5E55;
+      --ink-lt:    #8AA396;
+      --rule:      rgba(74,140,111,0.15);
+      --amber:     #C8861A;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink); font-size: 16px; line-height: 1.75; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--forest);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 58px;
+      border-bottom: 3px solid var(--green);
+    }
+    .nav-brand { font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-lt); }
+    .nav-links { display: flex; gap: 1.6rem; list-style: none; }
+    .nav-links a { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--green-lt); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 90vh; background: var(--forest);
+      display: flex; align-items: center;
+      padding: 0 5vw; position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, #0E1F16 0%, #2D5040 60%, #1E3326 100%);
+    }
+    .hero-circle {
+      position: absolute; right: -80px; top: -80px;
+      width: 520px; height: 520px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,140,111,0.22) 0%, transparent 70%);
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 5rem;
+      align-items: center;
+      width: 100%;
+      max-width: 1100px;
+      padding: 5rem 0;
+    }
+    .hero-text { display: flex; flex-direction: column; }
+    .hero-tag {
+      display: inline-block; background: var(--green); color: var(--white);
+      font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.15em;
+      text-transform: uppercase; padding: 0.35rem 0.9rem; margin-bottom: 2rem;
+      align-self: flex-start;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem); font-weight: 700;
+      color: var(--white); line-height: 1.1; margin-bottom: 1.4rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--green-lt); }
+    .hero-sub { font-size: 0.95rem; font-weight: 300; color: rgba(255,255,255,0.6); margin-bottom: 2.4rem; }
+    .hero-team { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .hero-team span {
+      font-family: 'Space Mono', monospace; font-size: 0.58rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      border: 1px solid rgba(123,189,158,0.4); color: var(--green-lt);
+      padding: 0.35rem 0.85rem;
+    }
+    .hero-photo { position: relative; }
+    .hero-photo img {
+      width: 100%; display: block;
+      border-radius: 6px;
+      border: 3px solid rgba(123,189,158,0.35);
+      object-fit: cover;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .hero-photo::before {
+      content: '';
+      position: absolute; inset: -10px;
+      border: 1px solid rgba(123,189,158,0.15);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 0; }
+      .hero-photo { max-width: 400px; }
+    }
+
+    /* ─── SHARED ─── */
+    section { padding: 5rem 5vw; }
+    .inner { max-width: 1080px; margin: 0 auto; }
+    .eyebrow { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); margin-bottom: 0.6rem; }
+    h2.sec { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 700; color: var(--forest); line-height: 1.22; margin-bottom: 1.1rem; }
+    .lead { font-size: 0.95rem; color: var(--ink-mid); font-weight: 300; max-width: 620px; margin-bottom: 2.8rem; }
+
+    /* image placeholders */
+    .img-ph {
+      background: #ffffff; border: 1px dashed #000000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--ink-lt); text-align: center;
+    }
+    .img-ph .ph-ico { font-size: 2rem; opacity: 0.4; }
+    .img-ph .ph-lbl { font-family: 'Space Mono', monospace; font-size: 0.56rem; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.7; }
+    .img_criteria {
+      height: 400px;
+      max-width: 600px;
+    }
+
+    /* video placeholders */
+    .video-box {
+      background: #E8EDE9;
+      border: 2px solid #BDD0C4;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+
+    .video-box video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* ─── INTRO ─── */
+    #intro { background: var(--white); border-top: 4px solid var(--green); }
+    .intro-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: start; }
+    .intro-text p { font-size: 0.93rem; color: var(--ink-mid); font-weight: 300; }
+    .intro-text p + p { margin-top: 0.9rem; }
+    .intro-img { aspect-ratio: 4/3; }
+
+    /* ─── OBJECTIVES ─── */
+    #objectives { background: var(--forest); }
+    .obj-list { display: grid; gap: 1.2rem; }
+    .obj-item {
+      display: grid; grid-template-columns: 52px 1fr; gap: 1.4rem; align-items: start;
+      background: rgba(255,255,255,0.05); border-left: 3px solid var(--green);
+      padding: 1.4rem 1.6rem;
+    }
+    .obj-n { font-family: 'Space Mono', monospace; font-size: 1.4rem; font-weight: 700; color: var(--green-lt); line-height: 1; }
+    .obj-body p { font-size: 0.88rem; color: rgba(255,255,255,0.7); font-weight: 300; }
+
+    /* ─── STUDY SITE ─── */
+    #site { background: var(--cream); }
+    .site-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+    .site-text p { font-size: 0.93rem; color: var(--ink-mid); font-weight: 300; }
+    .site-text p + p { margin-top: 0.9rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.4rem; }
+    .tag { background: #D6E9DC; color: var(--forest-mid); font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.85rem; }
+    .site-imgs { display: grid; gap: 0.8rem; }
+  
+
+    /* ─── METHODS ─── */
+    #methods { background: var(--white); }
+    .methods-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1.5px solid var(--rule); }
+    .m-col { padding: 2rem 1.6rem; border-right: 1.5px solid var(--rule); }
+    .m-col:last-child { border-right: none; }
+    .m-num { font-family: 'Space Mono', monospace; font-size: 2rem; font-weight: 700; color: #D6E9DC; line-height: 1; margin-bottom: 0.7rem; }
+    .m-col h3 { font-family: 'Inter', sans-serif; font-size: 0.92rem; font-weight: 600; color: var(--forest); margin-bottom: 0.7rem; }
+    .m-col p, .m-col li { font-size: 0.85rem; color: var(--ink-mid); font-weight: 300; }
+    .m-col ul { padding-left: 1rem; }
+    .m-col li { padding: 0.2rem 0; }
+    .m-img { margin-top: 1.2rem; aspect-ratio: 4/3; }
+
+    /* ─── RESULTS ─── */
+    #results { background: var(--cream); }
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 3rem; }
+    .stat-box { background: var(--white); padding: 1.6rem 1.4rem; border-bottom: 3px solid var(--green); }
+    .stat-label { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); margin-bottom: 0.5rem; }
+    .stat-val { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; color: var(--forest); line-height: 1; }
+    .stat-unit { font-size: 0.75rem; font-weight: 400; color: var(--ink-lt); }
+    .stat-sub { font-size: 0.77rem; color: var(--ink-lt); margin-top: 0.3rem; font-weight: 300; }
+
+    .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .res-card { background: var(--white); padding: 2rem; }
+    .res-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--forest); margin-bottom: 0.8rem; font-weight: 700; }
+    .res-card p { font-size: 0.87rem; color: var(--ink-mid); font-weight: 300; }
+    .res-card p + p { margin-top: 0.7rem; }
+    .res-img { margin-top: 1.2rem; aspect-ratio: 16/8; }
+
+    /* morphology transect mini-table */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 1.2rem; }
+    .data-table th { background: var(--forest); color: var(--white); padding: 0.55rem 0.8rem; text-align: left; font-weight: 500; font-size: 0.75rem; }
+    .data-table td { padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--rule); color: var(--ink-mid); font-weight: 300; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:nth-child(even) td { background: #F5F9F6; }
+
+    /* water quality params */
+    .param-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.2rem; }
+    .param-chip { background: var(--cream); padding: 1rem; border-left: 3px solid var(--green-lt); }
+    .param-chip .pc-name { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-lt); margin-bottom: 0.3rem; }
+    .param-chip .pc-val { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--forest); }
+    .param-chip .pc-unit { font-size: 0.72rem; color: var(--ink-lt); }
+
+    /* ─── MACROINVERTEBRATES ─── */
+    #bio { background: var(--white); }
+    .species-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-bottom: 2.5rem; }
+    .species-card { border: 1.5px solid var(--rule); padding: 1.6rem; }
+    .sp-score { float: right; font-family: 'Space Mono', monospace; font-size: 0.6rem; color: var(--green); letter-spacing: 0.1em; text-transform: uppercase; }
+    .sp-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic; color: var(--forest); margin-bottom: 0.3rem; }
+    .sp-common { font-size: 0.8rem; font-weight: 600; color: var(--ink-mid); margin-bottom: 0.6rem; }
+    .sp-details { font-size: 0.82rem; color: var(--ink-lt); font-weight: 300; line-height: 1.6; }
+    .sp-img { margin-top: 1rem; aspect-ratio: 4/3; }
+    .bmwp-bar { background: var(--cream); border: 1.5px solid var(--rule); padding: 1.6rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .bmwp-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--forest); line-height: 1; }
+    .bmwp-label { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-lt); margin-top: 0.3rem; }
+    .bmwp-status { font-size: 0.85rem; color: var(--ink-mid); font-weight: 300; max-width: 520px; }
+
+    /* ─── DISCUSSION ─── */
+    #discussion { background: var(--forest); }
+    .disc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .disc-block { border-left: 3px solid var(--green); padding-left: 1.6rem; }
+    .disc-block h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--white); margin-bottom: 0.7rem; font-style: italic; }
+    .disc-block p { font-size: 0.87rem; color: rgba(255,255,255,0.65); font-weight: 300; }
+    .disc-block p + p { margin-top: 0.7rem; }
+    .verdict {
+      margin-top: 3rem; background: rgba(74,140,111,0.15); border: 1px solid rgba(74,140,111,0.3);
+      padding: 2rem; display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start;
+    }
+    .verdict-icon { font-size: 2.2rem; }
+    .verdict-text h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--green-lt); margin-bottom: 0.5rem; font-weight: 700; }
+    .verdict-text p { font-size: 0.88rem; color: rgba(255,255,255,0.65); font-weight: 300; }
+
+    /* ─── CONCLUSION ─── */
+    #conclusion { background: var(--cream); }
+    .conc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+    .conc-text p { font-size: 0.93rem; color: var(--ink-mid); font-weight: 300; }
+    .conc-text p + p { margin-top: 0.9rem; }
+    .constraints { margin-top: 2rem; }
+    .constraints h3 { font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); margin-bottom: 1rem; }
+    .constraint-item { display: flex; gap: 1rem; align-items: flex-start; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+    .constraint-item:last-child { border-bottom: none; }
+    .ci-num { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 0.1rem; }
+    .ci-text { font-size: 0.85rem; color: var(--ink-mid); font-weight: 300; }
+    .threat-cards { display: grid; gap: 1rem; }
+    .threat { background: var(--white); padding: 1.4rem; border-left: 4px solid var(--amber); }
+    .threat h4 { font-size: 0.88rem; font-weight: 600; color: var(--forest); margin-bottom: 0.4rem; }
+    .threat p { font-size: 0.82rem; color: var(--ink-mid); font-weight: 300; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink); color: rgba(255,255,255,0.4);
+      padding: 3rem 5vw; text-align: center;
+      font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em;
+    }
+    footer .team-list { margin-bottom: 0.8rem; line-height: 2; }
+    footer a { color: var(--sage); text-decoration: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .intro-grid, .site-grid, .results-grid, .disc-grid, .conc-grid { grid-template-columns: 1fr; }
+      .methods-cols { grid-template-columns: 1fr; }
+      .m-col { border-right: none; border-bottom: 1.5px solid var(--rule); }
+      .m-col:last-child { border-bottom: none; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .species-grid { grid-template-columns: 1fr; }
+      .param-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">SIH2010 Limnology · Practical 2 · Group 2</span>
+  <ul class="nav-links">
+    <li><a href="#intro">Intro</a></li>
+    <li><a href="#site">Field Site</a></li>
+    <li><a href="#methods">Methods</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#bio">Biology</a></li>
+    <li><a href="#discussion">Discussion</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-inner">
+
+    <!-- LEFT: text -->
+    <div class="hero-text">
+      <span class="hero-tag">SIH2010 Limnology · Practical 2</span>
+      <h1>Water Quality<br>of <em>Sungai Sungkai</em></h1>
+      <p class="hero-sub">
+        A field and laboratory assessment of the physical, chemical and biological parameters
+        of a headwater stream in Perak — classifying its ecological and water quality status
+        through hydrological survey, YSI probe measurements, BOD/COD analysis, and
+        macroinvertebrate identification.
+      </p>
+      <div class="hero-team">
+        <span>Puteri Nurysha Qistina</span>
+        <span>Dang Dai Vee</span>
+        <span>Mohamad Haikal</span>
+        <span>Tan Kerr Xi</span>
+        <span>Tham Ting Yew</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: group photo -->
+    <div class="hero-photo">
+      <img src="./limnology-images/limno_group_photo.jpeg" alt="Group 2 — SIH2010 Limnology" />
+    </div>
+
+  </div>
+</header>
+
+<!-- INTRODUCTION -->
+<section id="intro">
+  <div class="inner intro-grid">
+    <div class="intro-text">
+      <p class="eyebrow">1.0 Introduction</p>
+      <h2 class="sec">Limnology at Sg. Sungkai</h2>
+      <p>
+        Limnology is the study of inland water bodies — lakes, rivers, ponds, streams, wetlands, and
+        groundwater. It reveals the wellbeing of aquatic ecosystems by tracking indicators of
+        contamination from anthropogenic or natural sources, providing the evidence base for
+        conservation interventions.
+      </p>
+      <p>
+        Water body health is evaluated using physical parameters (temperature, width, depth, velocity,
+        turbidity, colour, elevation) and chemical parameters (pH, specific conductance, salinity, TDS,
+        dissolved oxygen, BOD, and COD) which together capture the physical, chemical and biological
+        condition of a stream.
+      </p>
+      <p>
+        This report demonstrates limnological principles applied to <strong>Sungai Sungkai, Perak</strong>
+        — assessing field measurements, laboratory analysis, and macroinvertebrate identification to
+        evaluate the overall health of this tropical headwater river.
+      </p>
+    </div>
+    <div>
+      <div class="video-box">
+        <video controls>
+          <source src="./limnology-videos/limnology_intro_vid.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section id="objectives" style="background:var(--forest);">
+  <div class="inner">
+    <p class="eyebrow" style="color:var(--sage);">2.0 Objectives</p>
+    <h2 class="sec" style="color:var(--white);">What we set out to examine</h2>
+    <p class="lead" style="color:rgba(255,255,255,0.5);">Four objectives guided this field study of Sungai Sungkai.</p>
+    <div class="obj-list">
+      <div class="obj-item">
+        <span class="obj-n">01</span>
+        <div class="obj-body"><p>To study the surrounding ecology of the river.</p></div>
+      </div>
+      <div class="obj-item">
+        <span class="obj-n">02</span>
+        <div class="obj-body"><p>To measure the physical and chemical parameters of the river.</p></div>
+      </div>
+      <div class="obj-item">
+        <span class="obj-n">03</span>
+        <div class="obj-body"><p>To identify the types of macroinvertebrates present in the river.</p></div>
+      </div>
+      <div class="obj-item">
+        <span class="obj-n">04</span>
+        <div class="obj-body"><p>To assess the water quality of the river.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDY SITE -->
+<section id="site">
+  <div class="inner site-grid">
+    <div class="site-text">
+      <p class="eyebrow">3.1 Study Site</p>
+      <h2 class="sec">Sungai Sungkai, Perak</h2>
+      <p>
+        Water quality sampling was conducted at Sg. Sungkai at an elevation of approximately
+        <strong>105 m above sea level</strong>. The river is a low-order, headwater stream originating
+        from the Banjaran Titiwangsa range, surrounded by a tropical rainforest rich in flora and
+        riparian vegetation — trees, shrubs, and grasses lining both banks.
+      </p>
+      <p>
+        Nearby sits <strong>Taman Rekreasi Air Panas (TRAP) Sungai Klah</strong>, a FELDA-designated
+        ecotourism area built in 2003. The proximity of the hot springs and ecotourism infrastructure
+        introduces anthropogenic pressures including thermal input risk and sedimentation from land
+        clearing.
+      </p>
+      <p>
+        Four transects (R1–R4) were established across one section of the stream, each spaced equally
+        with a fixed width of <strong>4.675 m</strong>.
+      </p>
+      <div class="tags">
+        <span class="tag">105 m asl</span>
+        <span class="tag">Perak</span>
+        <span class="tag">Banjaran Titiwangsa</span>
+        <span class="tag">TRAP / FELDA Area</span>
+        <span class="tag">4 Transects (R1–R4)</span>
+        <span class="tag">Tropical Rainforest</span>
+      </div>
+    </div>
+    <div class="site-imgs">
+      <div class="img-ph">
+        <img src="./limnology-images/limno_satellite_view.png" class="img_criteria">
+      </div>
+      <div class="img-ph">
+        <img src="./limnology-images/limno_intro_pic.jpeg" class="img_criteria" style="width: 600px">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODS -->
+<section id="methods">
+  <div class="inner">
+    <p class="eyebrow">3.0 Materials &amp; Methods</p>
+    <h2 class="sec">How we collected data</h2>
+    <p class="lead">Field measurements, lab analysis, and biological sampling were conducted across three methodological phases.</p>
+    <div class="methods-cols">
+
+      <div class="m-col">
+        <div class="m-num">01</div>
+        <h3>Stream Physical &amp; Chemical Parameters</h3>
+        <p>In-situ measurements were taken using a <strong>YSI ProQuatro</strong> multiparameter probe for:</p>
+        <ul>
+          <li>Temperature</li>
+          <li>pH</li>
+          <li>Dissolved Oxygen (DO)</li>
+          <li>Specific Conductance (SPC)</li>
+          <li>Total Dissolved Solids (TDS)</li>
+          <li>Salinity</li>
+        </ul>
+        <p style="margin-top:0.8rem;">Width was measured by measuring tape; depth by vertical rod at multiple cross-section points; velocity by a mechanical flow velocity meter (impeller type) at each transect. Cross-sectional area (<em>A = width × mean depth</em>) and discharge (<em>Q = A × V</em>) were calculated.</p>
+        <div class="img-ph m-img">
+          <img src="./limnology-images/ysl_probe_img.png" style="max-width: 300px;">
+        </div>
+      </div>
+
+      <div class="m-col">
+        <div class="m-num">02</div>
+        <h3>BOD &amp; COD Laboratory Analysis</h3>
+        <p><strong>BOD</strong> (Biochemical Oxygen Demand) measures the dissolved oxygen required by microorganisms to decompose organic matter over 5 days — indicating biodegradable organic pollution.</p>
+        <p style="margin-top:0.7rem;"><strong>COD</strong> (Chemical Oxygen Demand) measures the total oxygen needed to chemically oxidise all organic compounds using a strong oxidising agent — providing a broader pollution load estimate.</p>
+        <p style="margin-top:0.7rem;">Water samples were brought to the laboratory for BOD₀, BOD₃, and BOD₅ measurements, and COD analysis, using standard analytical procedures.</p>
+        <div class="img-ph m-img">
+          <img src="./limnology-images/limno_bod_cod_instrument.png" style="max-width: 300px;">
+        </div>
+      </div>
+
+      <div class="m-col">
+        <div class="m-num">03</div>
+        <h3>Biological Sampling</h3>
+        <p>A <strong>plankton net</strong> was swept across selected sampling points within the stream to capture aquatic macroinvertebrates. Organisms were transferred using forceps into labelled bottles with stream water for transport.</p>
+        <p style="margin-top:0.7rem;">In the laboratory, samples were examined under a <strong>stereomicroscope</strong> for identification and diversity analysis using BMWP (Biological Monitoring Working Party) scoring.</p>
+        <p style="margin-top:0.7rem;">Substrate type (rocks, leaf litter) was noted as habitat context for macroinvertebrate colonisation.</p>
+        <div class="img-ph m-img">
+          <img src="./limnology-images/limno_plankton_net.jpg" style="max-width: 300px;">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS: KEY STATS -->
+<section id="results">
+  <div class="inner">
+    <p class="eyebrow">4.0 Results</p>
+    <h2 class="sec">Key Measurements</h2>
+    <p class="lead">Summary of hydrological, chemical and water quality data collected at Sg. Sungkai across 4 transects (R1–R4).</p>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <p class="stat-label">River Width (all transects)</p>
+        <div class="stat-val">4.675 <span class="stat-unit">m</span></div>
+        <p class="stat-sub">Uniform across R1–R4</p>
+      </div>
+      <div class="stat-box">
+        <p class="stat-label">Average Velocity</p>
+        <div class="stat-val">0.288 <span class="stat-unit">m/s</span></div>
+        <p class="stat-sub">Typical calm river range: 0.2–0.5 m/s</p>
+      </div>
+      <div class="stat-box">
+        <p class="stat-label">BOD₅</p>
+        <div class="stat-val">1.22 <span class="stat-unit">mg/L</span></div>
+        <p class="stat-sub">NWQS Score: 95.24 → Class I (Clean)</p>
+      </div>
+      <div class="stat-box">
+        <p class="stat-label">COD</p>
+        <div class="stat-val">0 <span class="stat-unit">mg/L</span></div>
+        <p class="stat-sub">Pristine — no chemical oxidation demand</p>
+      </div>
+    </div>
+
+    <div class="results-grid">
+
+      <!-- Morphology -->
+      <div class="res-card">
+        <h3>Figure 1 — River Morphological Characteristics</h3>
+        <div class="img-ph res-img">
+          <img src="./limnology-images/limno_figure1.png" style="max-width: 500px;">
+        </div>
+        <table class="data-table" style="margin-top:1.4rem;">
+          <thead>
+            <tr><th>Transect</th><th>Rock Length (m)</th><th>Depth (m)</th><th>Cross-sect. Area (m²)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>R1</td><td>0.92</td><td>0.20</td><td>0.935</td></tr>
+            <tr><td>R2</td><td>—</td><td>0.50</td><td>2.3375</td></tr>
+            <tr><td>R3</td><td>0.22–0.26</td><td>0.70</td><td>3.2725</td></tr>
+            <tr><td>R4</td><td>—</td><td>0.04</td><td>0.187</td></tr>
+            <tr><td><strong>Avg</strong></td><td><strong>0.4125</strong></td><td>—</td><td><strong>1.683</strong></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:0.9rem;">Rock sizes range from large cobbles (0.22–0.26 m) to medium boulders (0.92 m) per the Udden-Wentworth scale, classifying Sg. Sungkai as a <strong>Stream Type 2–3</strong>. Depth decreases sharply from R3 (0.70 m) to R4 (0.04 m), reflecting a lateral seepage zone at the channel edge.</p>
+      </div>
+
+      <!-- Flow -->
+      <div class="res-card">
+        <h3>Figure 2 — River Flow Characteristics</h3>
+        <div class="img-ph res-img">
+          <img src="./limnology-images/limno_figure2.png" style="max-width: 500px;">
+        </div>
+        <table class="data-table" style="margin-top:1.4rem;">
+          <thead>
+            <tr><th>Transect</th><th>Velocity (m/s)</th><th>Discharge (m³/s)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>R1</td><td>0.15</td><td>0.14025</td></tr>
+            <tr><td>R2</td><td>0.60</td><td>1.4025</td></tr>
+            <tr><td>R3</td><td>0.30</td><td>0.98175</td></tr>
+            <tr><td>R4</td><td>0.10</td><td>0.0187</td></tr>
+            <tr><td><strong>Avg</strong></td><td><strong>0.2875</strong></td><td><strong>2.5423</strong></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:0.9rem;">Velocity peaks at R2 (0.60 m/s) — the deepest, central channel zone with least friction. Sides (R1, R4) are slower due to channel materials. Discharge calculated by the <strong>Velocity-Area (Mean-Section) method</strong>.</p>
+      </div>
+
+      <!-- Chemical Parameters -->
+      <div class="res-card">
+        <h3>Figures 3–7 — Chemical Parameters (Day 0 → Day 3)</h3>
+        <div class="img-ph res-img">
+          <img src="./limnology-images/limno_fig1-7.png" style="max-width: 500px;">
+        </div>
+        <div class="param-grid">
+          <div class="param-chip">
+            <div class="pc-name">Temp (avg)</div>
+            <div class="pc-val">24.9 <span class="pc-unit">°C</span></div>
+          </div>
+          <div class="param-chip">
+            <div class="pc-name">Pressure (avg)</div>
+            <div class="pc-val">756.5 <span class="pc-unit">mm Hg</span></div>
+          </div>
+          <div class="param-chip">
+            <div class="pc-name">SPC (avg)</div>
+            <div class="pc-val">31.05 <span class="pc-unit">µS/cm</span></div>
+          </div>
+          <div class="param-chip">
+            <div class="pc-name">TDS (avg)</div>
+            <div class="pc-val">19.75 <span class="pc-unit">mg/L</span></div>
+          </div>
+          <div class="param-chip">
+            <div class="pc-name">pH range</div>
+            <div class="pc-val">7.09–7.53</div>
+          </div>
+          <div class="param-chip">
+            <div class="pc-name">Salinity</div>
+            <div class="pc-val">0.015 <span class="pc-unit">ppt</span></div>
+          </div>
+        </div>
+        <p style="margin-top:1rem;">All parameters except salinity decreased from Day 0 to Day 3. Very low SPC and TDS confirm the absence of industrial, agricultural or municipal contamination.</p>
+      </div>
+
+      <!-- DO -->
+      <div class="res-card">
+        <h3>Figure 8 — Dissolved Oxygen (DO)</h3>
+        <div class="img-ph res-img">
+          <img src="./limnology-images/limno_figure8.png" style="max-width: 500px;">
+        </div>
+        <div class="param-grid" style="margin-top:1.2rem; grid-template-columns:1fr 1fr;">
+          <div class="param-chip">
+            <div class="pc-name">DO — Day 0</div>
+            <div class="pc-val">5.23 <span class="pc-unit">mg/L</span></div>
+          </div>
+          <div class="param-chip">
+            <div class="pc-name">DO — Day 3</div>
+            <div class="pc-val">4.01 <span class="pc-unit">mg/L</span></div>
+          </div>
+        </div>
+        <p style="margin-top:1rem;">DO decreased by 1.22 mg/L over 3 days. The drop is attributed to microbial oxygen consumption in the pooled sample and reduced atmospheric mixing. Both values remain <strong>sufficient to support tropical river macroinvertebrates</strong>.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BIOLOGICAL PARAMETERS -->
+<section id="bio">
+  <div class="inner">
+    <p class="eyebrow">4.2 Biological Parameters</p>
+    <h2 class="sec">Macroinvertebrate Identification</h2>
+    <p class="lead">Three species were identified from plankton net samples examined under stereomicroscope, scored using the BMWP biotic index.</p>
+
+    <div class="species-grid">
+
+      <div class="species-card">
+        <span class="sp-score">BMWP: 5</span>
+        <p class="sp-name">Gerridae spp.</p>
+        <p class="sp-common">Water Strider</p>
+        <p class="sp-details">
+          <strong>Count:</strong> 10 individuals<br>
+          <strong>Family:</strong> Gerridae<br>
+          Surface-dwelling hemipterans that use surface tension. Abundance reflects structural habitat features rather than internal water chemistry — moderate pollution indicator.
+        </p>
+        <div class="img-ph sp-img">
+          <img src="./limnology-images/limno_water_strider.jpg" style="max-width: 300px;">
+        </div>
+      </div>
+
+      <div class="species-card">
+        <span class="sp-score">BMWP: 8</span>
+        <p class="sp-name">Calopterygidae spp.</p>
+        <p class="sp-common">Green Metalwing Dragonfly</p>
+        <p class="sp-details">
+          <strong>Count:</strong> 8 individuals (larvae)<br>
+          <strong>Family:</strong> Calopterygidae (Odonata)<br>
+          Sensitive to structural pollution. Prefer clean, flowing water with intact riparian vegetation — high biotic index score.
+        </p>
+        <div class="img-ph sp-img">
+          <img src="./limnology-images/limno_green_metalwing.jpg" style="max-width: 300px;">
+        </div>
+      </div>
+
+      <div class="species-card">
+        <span class="sp-score">BMWP: 2</span>
+        <p class="sp-name">Culicidae spp.</p>
+        <p class="sp-common">Mosquito Larvae</p>
+        <p class="sp-details">
+          <strong>Count:</strong> Present (count unrecorded)<br>
+          <strong>Family:</strong> Culicidae (Diptera)<br>
+          Highly pollution-tolerant dipterans. Flourish in stagnant, organic-rich micro-habitats. Low BMWP score reflects low sensitivity.
+        </p>
+        <div class="img-ph sp-img">
+          <img src="./limnology-images/limno_mosquito_larvae.jpg" style="max-width: 300px;">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="bmwp-bar">
+      <div>
+        <div class="bmwp-num">16</div>
+        <div class="bmwp-label">Total BMWP Score</div>
+      </div>
+      <div class="bmwp-status">
+        <strong style="color:var(--forest);">Status: Polluted</strong> — A BMWP score of 16 categorises Sg. Sungkai as a <em>polluted</em> river by biological indicators.
+        This contradicts the chemical data (NWQS Class I — Clean), a discrepancy likely explained by
+        physical habitat limitations: shallow depth, high velocity variation, and absence of organic leaf/wood
+        debris lead to surface-dwelling and opportunistic insects rather than pollution-sensitive benthic taxa.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCUSSION -->
+<section id="discussion">
+  <div class="inner">
+    <p class="eyebrow" style="color:var(--sage);">5.0 Discussion</p>
+    <h2 class="sec" style="color:var(--white);">Interpreting the data</h2>
+    <div class="disc-grid">
+
+      <div class="disc-block">
+        <h3>Morphology &amp; Stream Classification</h3>
+        <p>Sg. Sungkai is a low-order, headwater stream. R1 is shallow and slow (0.20 m depth, 0.15 m/s),
+        transitioning to a fast-flowing pool at R2 (peak velocity 0.60 m/s, discharge 1.4025 m³/s).
+        R3 acts as a structural pool (deepest at 0.70 m, moderate velocity 0.30 m/s). R4 (0.04 m, 0.10 m/s)
+        functions as a lateral seepage zone.</p>
+        <p>Per the <strong>Rosgen Stream Classification</strong>, the coarse substrate (boulders/cobbles at R1) and
+        moderate pool sections place the stream between a <strong>B-type</strong> (rapid, moderately entrenched)
+        and <strong>C-type</strong> (pool-riffle) channel.</p>
+      </div>
+
+      <div class="disc-block">
+        <h3>Chemical Status — NWQS Class I</h3>
+        <p>Water appearance showed zero odour, clear colour and zero turbidity across all stations —
+        indicating minimal suspended sediment. pH of 7.09–7.53 is slightly alkaline, typical of a
+        healthy tropical forest stream. SPC (31.05 µS/cm) and TDS (19.75 mg/L) are remarkably low,
+        confirming no industrial, agricultural or municipal discharge impact.</p>
+        <p>COD was recorded at a <strong>pristine 0 mg/L</strong>. BOD₅ of <strong>1.22 mg/L</strong>
+        yields a Malaysia NWQS sub-index score of <strong>95.24</strong>, formally placing the river
+        in <strong>Class I — "Clean"</strong>.</p>
+      </div>
+
+      <div class="disc-block">
+        <h3>Dissolved Oxygen Dynamics</h3>
+        <p>DO fell from 5.23 mg/L (Day 0) to 4.01 mg/L (Day 3). This is attributed to microbial
+        consumption in a stored sample with limited atmospheric mixing — not necessarily representative
+        of in-situ river conditions. Both values remain adequate for tropical river macroinvertebrates.</p>
+      </div>
+
+      <div class="disc-block">
+        <h3>Chemical vs. Biological Contradiction</h3>
+        <p>The BMWP score of 16 (Polluted) contradicts the chemical Class I result. This likely reflects
+        <em>physical habitat constraints</em> rather than true pollution: high velocity variation, shallow
+        depth, and lack of organic substrate (leaf litter, wood debris) reduce benthic colonisation and
+        drive the community towards opportunistic, pollution-tolerant surface dwellers instead of
+        pollution-sensitive scrapers and collectors.</p>
+      </div>
+
+    </div>
+
+    <div class="verdict">
+      <div class="verdict-icon">🌿</div>
+      <div class="verdict-text">
+        <h3>Overall: Oligotrophic, Fast-Flowing Headwater Pool-Riffle Stream</h3>
+        <p>Sg. Sungkai is chemically healthy — neutral pH, minimal organic pollution, and NWQS Class I status.
+        Biologically, limited diversity reflects physical habitat constraints rather than true pollution.
+        Potential threats include thermal alteration from nearby hot springs and sedimentation from
+        ecotourism development and agricultural land clearing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion">
+  <div class="inner conc-grid">
+    <div class="conc-text">
+      <p class="eyebrow">6.0 Conclusion</p>
+      <h2 class="sec">Summary &amp; Future Directions</h2>
+      <p>
+        Sg. Sungkai is an oligotrophic, low-order headwater stream with excellent chemical water quality
+        (NWQS Class I), neutral pH, and no measurable COD. Its flow regime transitions from slow margins
+        (R1, R4) to a fast-flowing central pool (R2, R3), with coarse substrate of boulders and cobbles.
+      </p>
+      <p>
+        Biologically, only three macroinvertebrate taxa were detected (BMWP = 16, Polluted), a finding
+        that contradicts the chemical data and is best explained by physical habitat limitations rather
+        than water column pollution.
+      </p>
+      <p>
+        Future studies should expand sampling sites from upstream to downstream across the watershed,
+        include repeated biological sampling across multiple substrates, and incorporate nitrogen,
+        phosphorus, and ammonia-nitrogen measurements for a complete NWQS classification.
+      </p>
+      <div class="constraints">
+        <h3>Study Limitations</h3>
+        <div class="constraint-item">
+          <span class="ci-num">01</span>
+          <span class="ci-text"><strong>Limited sampling area:</strong> Only four transects within one stream section. A full assessment requires upstream-to-downstream watershed coverage.</span>
+        </div>
+        <div class="constraint-item">
+          <span class="ci-num">02</span>
+          <span class="ci-text"><strong>Semi-quantitative macroinvertebrate sampling:</strong> No repeated sampling across rocks and leaf litter. Under-sampling likely contributed to the low BMWP score.</span>
+        </div>
+        <div class="constraint-item">
+          <span class="ci-num">03</span>
+          <span class="ci-text"><strong>Incomplete chemical profile:</strong> Total Nitrogen (TN), Total Phosphorus (TP), and Ammonia-Nitrogen (NH₃-N) were not measured, limiting NWQS classification accuracy.</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--forest); margin-bottom:1.2rem; font-weight:700;">Potential Threats</h3>
+      <div class="threat-cards">
+        <div class="threat">
+          <h4>🌡️ Thermal Alteration</h4>
+          <p>Sg. Sungkai sits near the TRAP hot springs. Any discharge from hot spring water into the river
+          could raise temperatures, reducing dissolved oxygen and stressing thermal-sensitive species.</p>
+        </div>
+        <div class="threat">
+          <h4>🪨 Sedimentation</h4>
+          <p>Ecotourism development, agricultural clearing, and waste disposal in the FELDA catchment area
+          may increase sediment runoff, altering substrate composition and macroinvertebrate habitat.</p>
+        </div>
+        <div class="threat">
+          <h4>🧑‍🤝‍🧑 Ecotourism Pressure</h4>
+          <p>Increased visitor activity at TRAP introduces physical disturbance to the river margin and
+          may increase nutrient loading from waste and foot traffic along the banks.</p>
+        </div>
+      </div>
+
+      <div class="img-ph" style="aspect-ratio:4/3; margin-top:1.6rem;">
+        <img src="./limnology-images/limno_concluding_pic.jpeg" style="max-width: 500px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="team-list">
+    Puteri Nurysha Qistina binti Mohd Razali &nbsp;·&nbsp; Dang Dai Vee &nbsp;·&nbsp;
+    Mohamad Haikal bin Partono &nbsp;·&nbsp; Tan Kerr Xi &nbsp;·&nbsp; Tham Ting Yew
+  </div>
+  <p>SIH2010 Limnology &nbsp;·&nbsp; Practical 2 &nbsp;·&nbsp; Group 2 &nbsp;·&nbsp; Sg. Sungkai, Perak</p>
+</footer>
+
+</body>
+</html>
